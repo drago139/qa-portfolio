@@ -7,7 +7,7 @@
 - **Type:** Frontend / UI State Bug
 - **Severity:** Major
 - **Priority:** High
-- **Reproducibility:** Account-specific. Seen on 1 of ~14 accounts checked in one recording; reproduced twice on that account (including after reopening the page). The other accounts update price and description correctly on every toggle.
+- **Reproducibility:** Intermittent / Session-dependent. Observed on 2 separate accounts across two locales (`uk` and `ru`): reproduced twice on the first account in the recording (including after reopening the page) and reproduced live via Chrome DevTools Protocol (CDP) on a second account. Other tested sessions update price and description correctly on every toggle.
 
 ## Environment
 
@@ -57,9 +57,20 @@ On another account, selecting a different option changes the price and the stora
 | Before: `30 GB` / `400 GB` | UAH 3.99/mo, then UAH 20/mo; `30 GB total storage` | UAH 22.99/mo, then UAH 224.99/mo; `400 GB total storage` |
 | After: `200 GB` / `2 TB` | UAH 11.99/mo, then UAH 80/mo; `200 GB total storage` | UAH 33.99/mo, then UAH 229/mo; `2 TB total storage` |
 
-## DevTools Check
+## DevTools Check (Verified via Chrome DevTools Protocol)
 
-- Not captured in the recording. To add if the issue reproduces again: Console (`F12 → Console`) and Network tab while clicking the toggles.
+Captured live while clicking `30 GB → 200 GB` and `400 GB → 2 TB` on a reproducing session (`ru` locale, `UAH 3.99/mo` and `UAH 22.99/mo` cards, both stuck on tier 0):
+
+- **Console errors:** `0` (only the standard Google Self-XSS notice).
+- **Uncaught JS exceptions (`Runtime.exceptionThrown`):** `0`.
+- **Browser Log errors (`Log.entryAdded`):** `0`.
+- **Network failures / HTTP 4xx–5xx:** `0`. Tier switching is handled client-side; each click only fires telemetry (`POST https://play.google.com/log` → `HTTP 200`), matching the working control session.
+- **DOM state verification:**
+  - Clicking `200 GB` (`data-tab-index="2"`) sets `aria-checked="true"` on `200 GB` and `aria-checked="false"` on `30 GB` (`role="radio"`, `jscontroller="ClYlbc"`).
+  - Clicking `2 TB` (`data-tab-index="1"`) sets `aria-checked="true"` on `2 TB` and `aria-checked="false"` on `400 GB`.
+  - Despite the radio state updating in the DOM, the sibling price nodes and storage description nodes do not re-render and stay silently stuck on tier 0 (`30 GB` / `400 GB`).
+
+**Takeaway:** Silent client-side UI state desynchronization (no network error and no uncaught JS exception).
 
 ## Attachments
 
@@ -96,7 +107,12 @@ On another account, selecting a different option changes the price and the stora
 
 **Середовище:** Windows 10 Pro 22H2 (Build 19045.6456), Google Chrome 158.0.8127.108, 1920x1080, Україна (UAH), оплата щомісяця.
 
-**Відтворюваність:** на одному акаунті з приблизно 14 перевірених у записі; відтворилось двічі, у тому числі після повторного відкриття сторінки. На інших акаунтах ціна й опис оновлюються правильно.
+**Відтворюваність:** не на кожній сесії, але підтверджено на 2 різних акаунтах і у двох локалях (`uk` та `ru`): двічі в записі на першому акаунті й наживо через Chrome DevTools Protocol (CDP) на другому. На контрольних сесіях ціна й опис оновлюються правильно.
+
+**Перевірка DevTools (Console / Network / DOM):**
+- Помилок у Console та необроблених JS-винятків: `0`.
+- Збоїв у Network та помилок HTTP `4xx/5xx`: `0` (перемикання тарифів працює на клієнті, у мережу йде лише телеметрія `play.google.com/log` з `HTTP 200`).
+- У DOM атрибут `aria-checked="true"` на `role="radio"` (`200 ГБ` / `2 ТБ`, `jscontroller="ClYlbc"`) оновлюється, але сусідні вузли ціни й опису обсягу не перемальовуються (тиха розсинхронізація стану UI на клієнті).
 
 **Кроки відтворення:**
 1. Відкрити `https://one.google.com/plans`, обрати оплату «Щомісяця».
