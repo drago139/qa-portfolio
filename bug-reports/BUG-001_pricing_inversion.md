@@ -4,10 +4,10 @@
 
 - **ID:** BUG-001
 - **Product / URL:** Google One — Plans page (`https://one.google.com/plans`)
-- **Type:** Functional / Pricing Logic
+- **Type:** Pricing
 - **Severity:** Major
 - **Priority:** High
-- **Reproducibility:** Account-dependent (tested on 10+ Google accounts: reproduced on 3 different promo variants; normal pricing on other accounts)
+- **Reproducibility:** Depends on the account and promo offer (checked on 10+ Google accounts: seen on 3 promo variants; normal prices on other accounts)
 
 ## Environment
 
@@ -19,38 +19,38 @@
 
 ## Preconditions
 
-1. User is signed in to a Google account eligible for a Google One promotional offer.
-2. Account currency is set to UAH (Ukraine).
+1. User is signed in to a Google account that has a Google One promo offer.
+2. Account currency is UAH (Ukraine).
 
 ## Steps to Reproduce
 
 1. Open `https://one.google.com/plans`.
-2. Ensure **Monthly** billing is selected at the top of the page.
-3. Locate the **Google AI Plus** plan card and check the price with **400 GB** selected.
-4. Click **2 TB** on the same **Google AI Plus** card and compare the displayed price and promo duration.
+2. Make sure **Monthly** billing is selected at the top of the page.
+3. Find the **Google AI Plus** card and check the price for **400 GB**.
+4. Click **2 TB** on the same **Google AI Plus** card and compare the price and promo period.
 
 ## Actual Result
 
-On several accounts with promotional offers, the 5x larger **2 TB** option costs significantly less than the smaller **400 GB** option:
+On several accounts with promo offers, the **2 TB** option (5x more storage) is much cheaper than **400 GB**:
 
-| Observed Promo Variant | Google AI Plus — 400 GB | Google AI Plus — 2 TB | Difference |
+| Promo Variant | Google AI Plus — 400 GB | Google AI Plus — 2 TB | Difference |
 |---|---|---|---|
 | **Case 1** (1-month promo) | UAH 22.99/mo for 1 mo (UAH 224.99 after) | **UAH 10.99/mo** for 1 mo (UAH 229 after) | 2 TB is >2x cheaper |
 | **Case 2** (2–3 month promo) | UAH 114.99/mo for 2 mo (UAH 224.99 after) | **UAH 33.99/mo** for 3 mo (UAH 229 after) | 2 TB is >3x cheaper and lasts 1 month longer |
-| **Case 3** (3-month promo) | UAH 54.99/mo for 3 mo (UAH 224.99 after) | **UAH 33.99/mo** for 3 mo (UAH 229 after) | 2 TB is UAH 21/mo cheaper for the same duration |
+| **Case 3** (3-month promo) | UAH 54.99/mo for 3 mo (UAH 224.99 after) | **UAH 33.99/mo** for 3 mo (UAH 229 after) | 2 TB is UAH 21/mo cheaper for the same period |
 
-*Comparison checks:*
-- On other tested accounts with promos, prices scale upward normally (e.g., `400 GB` = UAH 22.99/mo → `2 TB` = UAH 33.99/mo or UAH 57/mo).
-- On accounts without promos, regular prices scale upward (`400 GB` = UAH 224.99/mo → `2 TB` = UAH 229/mo).
-- On the adjacent **Storage** card, promo prices always increase normally (`30 GB` → `100 GB` → `200 GB`).
+*Other checks:*
+- On other tested accounts with promos, prices grow normally (`400 GB` = UAH 22.99/mo → `2 TB` = UAH 33.99/mo or UAH 57/mo).
+- On accounts without promos, regular prices grow normally (`400 GB` = UAH 224.99/mo → `2 TB` = UAH 229/mo).
+- On the **Storage** card next to it, promo prices always grow normally (`30 GB` → `100 GB` → `200 GB`).
 
 ## Expected Result
 
-Within the same **Google AI Plus** plan, the larger **2 TB** option should not have a lower promotional price than the **400 GB** option.
+In the **Google AI Plus** plan, **2 TB** should not be cheaper than **400 GB**.
 
 ## Note
 
-Possible conflict between independent promotional A/B tests assigned separately to the 400 GB and 2 TB tiers — requires confirmation with the Product Manager to verify whether this pricing is intentional or a misconfigured discount rule.
+This may be caused by separate A/B promo tests for 400 GB and 2 TB. Needs confirmation with the Product Manager to check if this pricing is intentional or a bug.
 
 ## Attachments
 
@@ -91,12 +91,12 @@ Possible conflict between independent promotional A/B tests assigned separately 
 - Варіант 1: 400 ГБ = 22,99 грн/міс (1 міс., далі 224,99) → 2 ТБ = **10,99 грн/міс** (1 міс., далі 229).
 - Варіант 2: 400 ГБ = 114,99 грн/міс (2 міс., далі 224,99) → 2 ТБ = **33,99 грн/міс** (3 міс., далі 229).
 - Варіант 3: 400 ГБ = 54,99 грн/міс (3 міс., далі 224,99) → 2 ТБ = **33,99 грн/міс** (3 міс., далі 229).
-- На інших перевірених акаунтах і в сусідній картці «Сховище» ціна зростає коректно.
+- На інших перевірених акаунтах і в сусідній картці «Сховище» ціна росте правильно.
 
 **Очікуваний результат:**
-У межах плану Google AI Plus більший обсяг (2 ТБ) не має коштувати дешевше за 400 ГБ.
+У плані Google AI Plus тариф на 2 ТБ не має коштувати дешевше за 400 ГБ.
 
 **Примітка:**
-Можливий конфлікт незалежних A/B-тестів для різних обсягів (400 ГБ і 2 ТБ) — потребує уточнення у Product Manager.
+Можливо, це перетин окремих A/B-тестів для 400 ГБ і 2 ТБ — варто уточнити у Product Manager, чи так задумано.
 
 </details>
