@@ -8,6 +8,7 @@
 - **Severity:** Major
 - **Priority:** High
 - **Reproducibility:** Does not happen on every account/session, but confirmed on 2 separate accounts (Ukrainian and Russian UI): seen twice in the recording on the first account (including after reopening the page) and confirmed again on a second account while checking DevTools. On other accounts, price and description update normally.
+- **Retest (05.12.2026):** On the first affected account, prices and storage text now update on click (`30 GB → 200 GB` and `400 GB → 2 TB`).
 
 ## Environment
 
@@ -101,6 +102,7 @@ Checked `Console`, `Network`, and page elements on a second session where the bu
 **Середовище:** Windows 10 Pro 22H2 (Build 19045.6456), Google Chrome 158.0.8127.108, 1920x1080, Україна (UAH), оплата щомісяця.
 
 **Відтворюваність:** не на кожному акаунті, але підтверджено на 2 різних акаунтах (український і російський інтерфейс): двічі в записі на першому акаунті (включно з повторним відкриттям сторінки) і ще раз на другому під час перевірки DevTools. На інших акаунтах усе оновлюється правильно.
+**Повторна перевірка (05.12.2026):** на першому проблемному акаунті ціна й текст обсягу вже оновлюються при натисканні (`30 ГБ → 200 ГБ` і `400 ГБ → 2 ТБ`).
 
 **Перевірка в DevTools:**
 - **Console:** помилок JavaScript при натисканні немає.

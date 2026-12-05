@@ -7,7 +7,7 @@
 - **Type:** Pricing
 - **Severity:** Major
 - **Priority:** High
-- **Reproducibility:** Depends on the account and promo offer (checked on 10+ Google accounts: seen on 3 promo variants; normal prices on other accounts)
+- **Reproducibility:** Depends on the account and promo offer (checked on 10+ Google accounts: seen on 4 promo variants; normal prices on other accounts)
 
 ## Environment
 
@@ -38,6 +38,7 @@ On several accounts with promo offers, the **2 TB** option (5x more storage) is 
 | **Case 1** (1-month promo) | UAH 22.99/mo for 1 mo (UAH 224.99 after) | **UAH 10.99/mo** for 1 mo (UAH 229 after) | 2 TB is >2x cheaper |
 | **Case 2** (2–3 month promo) | UAH 114.99/mo for 2 mo (UAH 224.99 after) | **UAH 33.99/mo** for 3 mo (UAH 229 after) | 2 TB is >3x cheaper and lasts 1 month longer |
 | **Case 3** (3-month promo) | UAH 54.99/mo for 3 mo (UAH 224.99 after) | **UAH 33.99/mo** for 3 mo (UAH 229 after) | 2 TB is UAH 21/mo cheaper for the same period |
+| **Case 4** (2-mo vs 1-mo promo) | UAH 114.99/mo for 2 mo (UAH 224.99 after) | **UAH 10.99/mo** for 1 mo (UAH 229 after) | 2 TB is >10x cheaper |
 
 *Other checks:*
 - On other tested accounts with promos, prices grow normally (`400 GB` = UAH 22.99/mo → `2 TB` = UAH 33.99/mo or UAH 57/mo).
@@ -72,6 +73,12 @@ This may be caused by separate A/B promo tests for 400 GB and 2 TB. Needs confir
 |---|---|
 | ![Case 3 - 400 GB](screenshots/bug-001-case3-400gb.png) | ![Case 3 - 2 TB](screenshots/bug-001-case3-2tb.png) |
 
+### Case 4: UAH 114.99/mo for 2 mo (400 GB) vs UAH 10.99/mo for 1 mo (2 TB)
+
+| 400 GB | 2 TB |
+|---|---|
+| ![Case 4 - 400 GB](screenshots/bug-001-case4-400gb.png) | ![Case 4 - 2 TB](screenshots/bug-001-case4-2tb.png) |
+
 ---
 
 <details>
@@ -91,6 +98,7 @@ This may be caused by separate A/B promo tests for 400 GB and 2 TB. Needs confir
 - Варіант 1: 400 ГБ = 22,99 грн/міс (1 міс., далі 224,99) → 2 ТБ = **10,99 грн/міс** (1 міс., далі 229).
 - Варіант 2: 400 ГБ = 114,99 грн/міс (2 міс., далі 224,99) → 2 ТБ = **33,99 грн/міс** (3 міс., далі 229).
 - Варіант 3: 400 ГБ = 54,99 грн/міс (3 міс., далі 224,99) → 2 ТБ = **33,99 грн/міс** (3 міс., далі 229).
+- Варіант 4: 400 ГБ = 114,99 грн/міс (2 міс., далі 224,99) → 2 ТБ = **10,99 грн/міс** (1 міс., далі 229) — більш ніж у 10 разів дешевше.
 - На інших перевірених акаунтах і в сусідній картці «Сховище» ціна росте правильно.
 
 **Очікуваний результат:**
